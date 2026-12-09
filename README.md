@@ -47,9 +47,9 @@ Environment variables:
 | `MODELS_URL={{ RUNPOD_SECRET_models_url }}` | optional, raw link to your own model list |
 | `AUTO_DOWNLOAD=true` | optional, download the model list at pod start |
 | `COMFYUI_ARGS` | optional, extra [ComfyUI arguments](https://github.com/Comfy-Org/ComfyUI/blob/master/comfy/cli_args.py) |
+| `JUPYTER_PASSWORD` | optional, JupyterLab password (default: `password`) |
 
-Create the secrets once under **Secrets** in the Runpod console. Enable **Start Jupyter Notebook**
-when deploying (or set `JUPYTER_PASSWORD`), otherwise JupyterLab does not start.
+Create the secrets once under **Secrets** in the Runpod console.
 
 Without a volume, everything you download is lost when the pod is stopped.
 
@@ -81,7 +81,8 @@ Categories: `checkpoint`, `lora`, `vae`, `controlnet`, `diffusion_models`, `text
 ## Security
 
 ComfyUI has no password. Anyone with the pod's 8188 address can use it.
-Don't share the address and stop the pod when you are done.
+JupyterLab uses the default password `password` unless you set your own with `JUPYTER_PASSWORD`.
+Don't share the addresses and stop the pod when you are done.
 Give the Civitai API key only the permissions you need for downloads.
 
 ## Changing the image

@@ -13,7 +13,8 @@ ENV PIP_BREAK_SYSTEM_PACKAGES=1 \
     PIP_NO_CACHE_DIR=1 \
     PYTHONUNBUFFERED=1 \
     COMFYUI_DIR=/opt/ComfyUI \
-    WORKSPACE_REPO_RAW=${WORKSPACE_REPO_RAW}
+    WORKSPACE_REPO_RAW=${WORKSPACE_REPO_RAW} \
+    JUPYTER_PASSWORD=password
 
 # Libraries needed by OpenCV-based nodes
 RUN apt-get update \
