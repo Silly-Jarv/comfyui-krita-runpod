@@ -1,0 +1,10 @@
+# Custom nodes built into the image: one Git URL per line.
+# Put # in front of a line to disable it. Changing this file triggers a new image build.
+# ComfyUI-Manager is not listed here: it comes with ComfyUI (manager_requirements.txt).
+
+https://github.com/cubiq/ComfyUI_IPAdapter_plus
+https://github.com/Fannovel16/comfyui_controlnet_aux
+https://github.com/Acly/comfyui-inpaint-nodes
+https://github.com/Acly/comfyui-tooling-nodes
+https://github.com/1038lab/ComfyUI-RMBG
+https://github.com/MoonGoblinDev/Civicomfy
