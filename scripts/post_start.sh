@@ -96,19 +96,34 @@ start_comfyui() {
         done' >> "$WS/comfyui.log" 2>&1 &
 }
 
+# Runs in the background, so ComfyUI is not held up.
+# Plain log in download.log; progress lines also on fd 3 = this script's stdout,
+# which Runpod shows under Logs -> Container Logs.
 auto_download() {
     if [ "${AUTO_DOWNLOAD,,}" = "true" ]; then
-        log "AUTO_DOWNLOAD: downloading models, log: $WS/download.log"
-        nohup python "$WS/download_models.py" > "$WS/download.log" 2>&1 &
+        log "AUTO_DOWNLOAD: downloading models, progress below and in $WS/DOWNLOAD_STATUS.txt"
+        echo "Model download starting" > "$WS/DOWNLOAD_STATUS.txt"
+        DOWNLOAD_CONSOLE_FD=3 nohup python "$WS/download_models.py" 3>&1 > "$WS/download.log" 2>&1 &
+    else
+        log "AUTO_DOWNLOAD is not true: no automatic model download"
     fi
+}
+
+# New JupyterLab and SSH terminals show the download state when they open
+setup_bashrc() {
+    grep -q 'DOWNLOAD_STATUS.txt' ~/.bashrc 2>/dev/null && return
+    cat >> ~/.bashrc <<'RC'
+[ -f /workspace/DOWNLOAD_STATUS.txt ] && [ -t 1 ] && cat /workspace/DOWNLOAD_STATUS.txt
+RC
 }
 
 main() {
     setup_comfyui_link
+    start_comfyui
     fetch_workspace_file download_models.py 'import sys, py_compile; py_compile.compile(sys.argv[1], doraise=True)'
     fetch_workspace_file download_models.ipynb 'import sys, json; json.load(open(sys.argv[1]))'
     setup_models_list
-    start_comfyui
+    setup_bashrc
     auto_download
 }
 

@@ -55,18 +55,78 @@ Without a volume, everything you download is lost when the pod is stopped.
 
 ## Downloading models
 
-1. Copy [`workspace/models.py`](workspace/models.py) to a place that serves it as plain text,
-   for example a secret GitHub Gist, and add your models.
-2. Store the raw link as Runpod secret `models_url` (for a Gist, use the link without the
-   revision ID: `.../raw/models.py`).
-3. At pod start the list is saved as `/workspace/models.py`.
-4. In JupyterLab, run `download_models.ipynb`, or set `AUTO_DOWNLOAD=true`.
+All models you want go into one list, `models.py`. A downloader fetches them into the right
+ComfyUI folders, several at a time. Files that are already there are skipped.
 
-If the list cannot be used, the reason is written to `/workspace/MODELS_URL_ERROR.txt`.
+### The model list
 
-Entries look like `("file.safetensors", "https://...")`. Put `#` in front of an entry to skip it.
-Categories: `checkpoint`, `lora`, `vae`, `controlnet`, `diffusion_models`, `text_encoders`, `upscale`,
-`inpaint`, `clip_vision`, `embeddings`, `ipadapter`.
+Each entry is a file name and a download link:
+
+```python
+MODELS = {
+    "checkpoint": [
+        ("my_model.safetensors", "https://civitai.com/api/download/models/123456"),
+    ],
+    "lora": [
+        ("my_lora.safetensors", "https://huggingface.co/user/repo/resolve/main/my_lora.safetensors"),
+        # ("not_now.safetensors", "https://..."),   <- skipped, starts with #
+    ],
+}
+```
+
+Categories: `checkpoint`, `lora`, `vae`, `controlnet`, `diffusion_models`, `text_encoders`,
+`upscale`, `inpaint`, `clip_vision`, `embeddings`, `ipadapter`.
+You don't need tokens in the links. The downloader uses your Civitai and Hugging Face secrets.
+
+### Quick way: by hand, once
+
+1. Open JupyterLab (port 8888).
+2. Open `models.py`, add your models and save.
+3. Open `download_models.ipynb` and run it.
+
+The list is gone when the pod stops, so keep a copy on your computer.
+
+### Automatic way: at every pod start
+
+Keep your list online, and every new pod downloads it by itself.
+
+1. Go to [gist.github.com](https://gist.github.com), create a **secret** Gist named `models.py`
+   and paste your list (start from [`workspace/models.py`](workspace/models.py)).
+2. Click **Raw** and copy the link. Remove the long revision ID from the middle, so the link
+   ends in `/raw/models.py`. This way it always points to the newest version of your list.
+3. In the Runpod console, go to **Secrets** and create a secret named `models_url` with this link.
+4. In your template, add two environment variables:
+
+   | Variable | Value |
+   | --- | --- |
+   | `MODELS_URL` | `{{ RUNPOD_SECRET_models_url }}` |
+   | `AUTO_DOWNLOAD` | `true` |
+
+5. Start a pod. Downloads begin in the background right after ComfyUI starts.
+
+You can follow the download in three places:
+
+- **Runpod console → your pod → Logs → Container Logs.** Lines starting with `[download]`:
+  the list and tokens used, a status line every 5 seconds
+  (`12/30 done, 3 running, 8.4/~21.0 GB, 130 MB/s, ETA ~1m10s`), one line per finished or
+  failed file, and a summary at the end.
+- **A JupyterLab terminal.** New terminals show the current state when they open.
+  It is also in `/workspace/DOWNLOAD_STATUS.txt`.
+- **`/workspace/download.log`**, the full log.
+
+To change your models later, just edit the Gist. The next pod uses the new list.
+Without `AUTO_DOWNLOAD`, the list is still loaded and you start the download yourself in JupyterLab.
+
+A secret Gist is not listed publicly, but anyone with the link can read it. That's why the link is
+stored as a Runpod secret.
+
+### If something goes wrong
+
+- `/workspace/MODELS_URL_ERROR.txt`: the list could not be loaded (wrong link, not a raw link,
+  syntax error). The pod then uses the blank template.
+- `/workspace/DOWNLOAD_STATUS.txt` and `/workspace/download.log`: progress and failed downloads
+  with `AUTO_DOWNLOAD=true`.
+- A Civitai download fails with 401 or 403: check the `civitai_token` secret.
 
 ## Connecting Krita
 
@@ -77,6 +137,10 @@ Categories: `checkpoint`, `lora`, `vae`, `controlnet`, `diffusion_models`, `text
 2. In Runpod, open **Connect** and copy the address of port 8188
    (`https://<pod-id>-8188.proxy.runpod.net`).
 3. In Krita: **AI Image Generation → Settings → Connection → Custom Server**, paste the address, **Connect**.
+
+To open ComfyUI in a browser, paste the address into the address bar.
+Clicking the link in the Runpod console returns `403 Forbidden`: ComfyUI rejects requests
+coming from another site.
 
 ## Security
 

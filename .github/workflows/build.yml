@@ -27,7 +27,7 @@ jobs:
       date: ${{ steps.vars.outputs.date }}
       image: ${{ steps.vars.outputs.image }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: vars
         env:
           GH_TOKEN: ${{ github.token }}
@@ -51,7 +51,7 @@ jobs:
       TAG: ${{ matrix.tag }}
       DATED: ${{ matrix.tag }}-${{ needs.prepare.outputs.date }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Free disk space
         run: |
