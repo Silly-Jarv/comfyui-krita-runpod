@@ -32,11 +32,10 @@ RUN git clone --depth 1 --branch "${COMFYUI_REF}" https://github.com/Comfy-Org/C
 RUN set -e; cd "${COMFYUI_DIR}/models"; mkdir -p inpaint upscale_models; \
     get() { curl -fL --retry 3 --retry-delay 5 -o "$1" "$2"; }; \
     get inpaint/MAT_Places512_G_fp16.safetensors        https://huggingface.co/Acly/MAT/resolve/main/MAT_Places512_G_fp16.safetensors; \
-    get upscale_models/4x-UltraSharp.pth                 https://huggingface.co/lokCX/4x-Ultrasharp/resolve/main/4x-UltraSharp.pth; \
-    get upscale_models/Real_HAT_GAN_sharper.pth          https://huggingface.co/Acly/hat/resolve/main/Real_HAT_GAN_sharper.pth; \
-    get upscale_models/OmniSR_X2_DIV2K.safetensors       https://huggingface.co/Acly/Omni-SR/resolve/main/OmniSR_X2_DIV2K.safetensors; \
-    get upscale_models/OmniSR_X3_DIV2K.safetensors       https://huggingface.co/Acly/Omni-SR/resolve/main/OmniSR_X3_DIV2K.safetensors; \
-    get upscale_models/OmniSR_X4_DIV2K.safetensors       https://huggingface.co/Acly/Omni-SR/resolve/main/OmniSR_X4_DIV2K.safetensors
+    get upscale_models/2x_DF2K_Redux_RealPLKSRLayerNorm_450k_fp16.safetensors https://huggingface.co/Acly/PLKSR/resolve/main/2x_DF2K_Redux_RealPLKSRLayerNorm_450k_fp16.safetensors; \
+    get upscale_models/4x_DF2K_Redux_RealPLKSRLayerNorm_50k_fp16.safetensors  https://huggingface.co/Acly/PLKSR/resolve/main/4x_DF2K_Redux_RealPLKSRLayerNorm_50k_fp16.safetensors; \
+    get upscale_models/HAT_SRx4_ImageNet-pretrain.pth                          https://huggingface.co/Acly/hat/resolve/main/HAT_SRx4_ImageNet-pretrain.pth; \
+    get upscale_models/Real_HAT_GAN_sharper.pth                                https://huggingface.co/Acly/hat/resolve/main/Real_HAT_GAN_sharper.pth
 
 # Fallback copies of the workspace files, used when GitHub is not reachable at pod start
 COPY workspace/ /opt/workspace-defaults/

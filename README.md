@@ -9,7 +9,7 @@ Made for Illustrious (SDXL) and Krea2 models.
 - ComfyUI, latest official release
 - Custom nodes: ComfyUI_IPAdapter_plus, comfyui_controlnet_aux, comfyui-inpaint-nodes,
   comfyui-tooling-nodes, ComfyUI-RMBG, Civicomfy, ComfyUI-Manager
-- Models: MAT inpaint, 4x-UltraSharp, Real HAT GAN, OmniSR x2 / x3 / x4
+- Models: MAT inpaint; upscalers RealPLKSR x2 / x4, HAT x4, Real HAT GAN sharper
 - JupyterLab with the model downloader (`download_models.ipynb`)
 
 Checkpoints, LoRAs, ControlNets, VAEs and text encoders are not in the image.

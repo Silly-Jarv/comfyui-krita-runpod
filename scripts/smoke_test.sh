@@ -6,11 +6,10 @@ grep -q "/post_start.sh" /start.sh || { echo "base image /start.sh does not run 
 
 cd "${COMFYUI_DIR:-/opt/ComfyUI}"
 for f in inpaint/MAT_Places512_G_fp16.safetensors \
-         upscale_models/4x-UltraSharp.pth \
-         upscale_models/Real_HAT_GAN_sharper.pth \
-         upscale_models/OmniSR_X2_DIV2K.safetensors \
-         upscale_models/OmniSR_X3_DIV2K.safetensors \
-         upscale_models/OmniSR_X4_DIV2K.safetensors; do
+         upscale_models/2x_DF2K_Redux_RealPLKSRLayerNorm_450k_fp16.safetensors \
+         upscale_models/4x_DF2K_Redux_RealPLKSRLayerNorm_50k_fp16.safetensors \
+         upscale_models/HAT_SRx4_ImageNet-pretrain.pth \
+         upscale_models/Real_HAT_GAN_sharper.pth; do
     test -s "models/$f" || { echo "missing model: $f"; exit 1; }
 done
 
